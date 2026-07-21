@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restores Intel Turbo Boost & Returns Governor to Default Powersave State
+# Restores Intel Turbo Boost, Returns Governor to Powersave, and Re-enables ASLR
 
 if [ "$EUID" -ne 0 ]; then
   echo "[-] Please run as root (sudo ./scripts/enable_turbo.sh)"
@@ -19,4 +19,8 @@ if [ -f /sys/devices/system/cpu/intel_pstate/no_turbo ]; then
   echo "[+] Intel Turbo Boost re-enabled."
 fi
 
-echo "[+] Default OS power-management restored."
+echo "[*] Re-enabling ASLR..."
+echo 2 > /proc/sys/kernel/randomize_va_space
+echo "[+] ASLR re-enabled."
+
+echo "[+] Default OS settings restored."

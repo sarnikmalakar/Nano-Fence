@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Silences Intel Turbo Boost & Locks Governor to Performance
+# Silences Intel Turbo Boost, Locks Governor to Performance, and Disables ASLR
 
 if [ "$EUID" -ne 0 ]; then
   echo "[-] Please run as root (sudo ./scripts/disable_turbo.sh)"
@@ -19,4 +19,8 @@ if [ -f /sys/devices/system/cpu/intel_pstate/no_turbo ]; then
   echo "[+] Intel Turbo Boost disabled."
 fi
 
-echo "[+] System performance governor locked."
+echo "[*] Disabling ASLR (Address Space Layout Randomization)..."
+echo 0 > /proc/sys/kernel/randomize_va_space
+echo "[+] ASLR disabled."
+
+echo "[+] System locked in deterministic profiling state."
