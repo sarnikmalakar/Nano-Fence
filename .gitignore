@@ -16,4 +16,3 @@ Thumbs.db
 # Executable binaries or core dumps if created outside build/
 *.out
 *.exe
-core
