@@ -1,0 +1,19 @@
+# xmake build directory and local configuration/cache
+.xmake/
+build/
+
+# System / OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE and Editor directories
+.vscode/
+.idea/
+*.user
+*.swp
+*.swo
+
+# Executable binaries or core dumps if created outside build/
+*.out
+*.exe
+core
