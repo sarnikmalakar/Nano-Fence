@@ -8,36 +8,41 @@
 namespace NanoFence {
 namespace Benchmarks {
 
-PointerMaze prepare_pointer_maze(size_t buffer_bytes) noexcept {
-    size_t num_elements = buffer_bytes / sizeof(void*);
-    if (num_elements < 2) return {nullptr, nullptr};
+namespace {
+struct alignas(64) Node {
+    Node* next;
+};
+} // namespace
 
-    void** buffer = nullptr;
-    // 64-byte alignment to match Intel cache line size
-    if (posix_memalign(reinterpret_cast<void**>(&buffer), 64, buffer_bytes) != 0) {
+PointerMaze prepare_pointer_maze(size_t buffer_bytes) noexcept {
+    const size_t num_nodes = buffer_bytes / sizeof(Node);
+    if (num_nodes < 2) return {nullptr, nullptr};
+
+    void* raw = nullptr;
+    if (posix_memalign(&raw, 64, num_nodes * sizeof(Node)) != 0) {
         return {nullptr, nullptr};
     }
 
-    std::vector<size_t> indices(num_elements);
+    Node* nodes = static_cast<Node*>(raw);
+    std::vector<size_t> indices(num_nodes);
     std::iota(indices.begin(), indices.end(), 0);
 
-    // Shatter stride prefetch patterns using a random permutation vector
     std::random_device rd;
     std::mt19937 g(rd());
     std::shuffle(indices.begin(), indices.end(), g);
 
-    // Build the cyclic pointer ring graph
-    for (size_t i = 0; i < num_elements - 1; ++i) {
-        buffer[indices[i]] = &buffer[indices[i + 1]];
+    // Link one random single cycle across distinct 64-byte cache lines.
+    for (size_t i = 0; i < num_nodes - 1; ++i) {
+        nodes[indices[i]].next = &nodes[indices[i + 1]];
     }
-    buffer[indices[num_elements - 1]] = &buffer[indices[0]];
+    nodes[indices[num_nodes - 1]].next = &nodes[indices[0]];
 
-    return { reinterpret_cast<void*>(&buffer[indices[0]]), static_cast<void*>(buffer) };
+    return { reinterpret_cast<void*>(&nodes[indices[0]]), raw };
 }
 
 void destroy_pointer_maze(PointerMaze maze) noexcept {
     if (maze.base_ptr) {
-        std::free(maze.base_ptr); // Clean, crash-free heap deallocation
+        std::free(maze.base_ptr);
     }
 }
 
