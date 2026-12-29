@@ -4,31 +4,7 @@
 │       └── x86_64
 │           └── release
 │               └── nanofence
-├── scripts
-├── src
-│   ├── benchmark
-│   │   ├── cache_staircase.cpp
-│   │   └── cache_staircase.hpp
-│   ├── core
-│   │   ├── stats.cpp
-│   │   └── stats.hpp
-│   ├── main.cpp
-│   ├── network
-│   │   └── rdma_bypass.cpp
-│   └── platform
-│       ├── timer.cpp
-│       └── timer.hpp
-├── structure.txt
-├── tests
-└── xmake.lua
-
-12 directories, 11 files
-.
-├── build
-│   └── linux
-│       └── x86_64
-│           └── release
-│               └── nanofence
+├── README.md
 ├── scripts
 │   ├── disable_turbo.sh
 │   └── enable_turbo.sh
@@ -42,14 +18,10 @@
 │   │   ├── stats.cpp
 │   │   └── stats.hpp
 │   ├── main.cpp
-│   ├── network
-│   │   ├── rdma_bypass.cpp
-│   │   └── rdma_bypass.hpp
 │   └── platform
 │       ├── timer.cpp
 │       └── timer.hpp
 ├── structure.txt
-├── tests
 └── xmake.lua
 
-12 directories, 16 files
+10 directories, 15 files

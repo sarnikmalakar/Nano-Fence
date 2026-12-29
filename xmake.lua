@@ -15,11 +15,10 @@ target("nanofence")
     add_files("src/core/*.cpp")
     add_files("src/platform/*.cpp")
     add_files("src/benchmarks/*.cpp")
-    add_files("src/network/*.cpp")
     
     add_includedirs("src")
     
     add_cxflags("-march=native", "-O3", "-fomit-frame-pointer", "-Wall", "-Wextra")
-    add_syslinks("pthread", "numa")
+    add_syslinks("pthread")
     
     add_packages("benchmark")
